@@ -76,3 +76,12 @@
   }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* Keep decorative floating labels clear of the portrait and hide them on small screens. */
+@media (min-width: 701px) {
+  .float-top { top: 22px; right: -8px; }
+  .float-bottom { left: -90px; bottom: 26px; }
+}
+@media (max-width: 700px) {
+  .float-card { display: none; }
+}
