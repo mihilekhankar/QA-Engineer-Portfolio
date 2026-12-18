@@ -15,6 +15,11 @@ test.describe("QA Engineer portfolio", () => {
     await expect(page.getByRole("heading", { name: "QAOpsPlaywright" })).toBeVisible();
   });
 
+  test("links to the print-ready resume", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: /View resume/i })).toHaveAttribute("href", "/resume.html");
+  });
+
   test("filters the sample QA cases by API area", async ({ page }) => {
     await page.goto("/#qa-lab");
     await page.getByRole("button", { name: "API", exact: true }).click();
