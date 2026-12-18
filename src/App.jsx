@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Award, BriefcaseBusiness, Bug,
   CheckCircle2, Code2, Download, ExternalLink, FileCheck2, Github,
@@ -105,6 +105,32 @@ function App() {
   const [area, setArea] = useState("All");
   const [query, setQuery] = useState("");
   const [ran, setRan] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      ".section .section-heading, .section .about-grid, .section .timeline, .section .skill-grid, .section .domain, .section .project-grid, .section .more-github, .section .lab, .section .bug-demo, .section .education-list"
+    );
+    targets.forEach((target) => target.classList.add("reveal"));
+
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   const visibleCases = useMemo(() => cases.filter(item => {
     const areaMatch = area === "All" || item.area === area;
     const q = (item.id + " " + item.title + " " + item.type).toLowerCase();
@@ -144,7 +170,7 @@ function App() {
         <div className="hero-art">
           <div className="ring ring-a"/><div className="ring ring-b"/>
           <div className="portrait">
-            <img src="/images/mihil-profile.webp" alt="Portrait of Mihil Ekhankar"/>
+            <img src="/images/mihil-profile.webp?v=2" alt="Portrait of Mihil Ekhankar" width="600" height="600" fetchPriority="high" decoding="async"/>
             <div className="portrait-label"><small>THE PERSON BEHIND THE TESTS</small><strong>Mihil Ekhankar</strong><span>QA · Automation · Quality</span></div>
           </div>
           <div className="float-card float-top"><span><ShieldCheck size={18}/></span><div><b>Quality first</b><small>Every release, every detail</small></div></div>
